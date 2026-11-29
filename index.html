@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptis B2 Writing Master — Ôn Thi 13/12</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">APTIS B2</span>
+      <h1>Writing Master</h1>
+      <span id="countdownPill" class="countdown-pill">⏳ Đang tính ngày thi...</span>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-view="dashboard">🏠 Lộ Trình</button>
+      <button class="nav-btn" data-view="knowledge">📚 Sổ Tay Kiến Thức</button>
+      <button class="nav-btn" data-view="flashcards">🃏 Flashcard & Kiểm Tra</button>
+      <button class="nav-btn" data-view="drills">🎯 Gõ Câu Thần Chú</button>
+      <button class="nav-btn" data-view="practice">✍️ Thực Hành Đề</button>
+      <button class="nav-btn" data-view="exam">⏱️ Thi Thử 50 Phút</button>
+      <button class="nav-btn" data-view="history">🗂️ Nhật Ký</button>
+    </nav>
+
+    <button id="themeToggle" class="theme-btn" title="Đổi giao diện Sáng / Tối">🌗 Sáng / Tối</button>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 0: DASHBOARD -->
+    <section id="view-dashboard" class="view-section active">
+      <div class="grid-3">
+        <div class="card">
+          <div class="muted">Tiến độ Lộ trình tới 13/12</div>
+          <div id="statDays" class="stat-number">1 / 15</div>
+          <p class="muted">Bấm vào từng ô ngày bên dưới để đánh dấu hoàn thành!</p>
+        </div>
+        <div class="card">
+          <div class="muted">Câu thần chú B2 đã thuộc lòng</div>
+          <div id="statDrills" class="stat-number">0 / 6</div>
+          <p class="muted">Gõ đúng 100% chính tả ở Trạm Luyện Nhớ Cụm.</p>
+        </div>
+        <div class="card">
+          <div class="muted">Tổng số bài bạn đã luyện viết</div>
+          <div id="statSubmissions" class="stat-number">0</div>
+          <p class="muted">Mọi bài viết đều tắt gạch đỏ gợi ý như thi thật.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px">
+        <h2>🚀 Bắt Đầu Học Ngay Trong 1 Cú Nhấp</h2>
+        <p class="muted">Chọn đúng phần bạn muốn ôn luyện hôm nay:</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="switchView('knowledge')">📖 Xem Sổ Tay Kiến Thức Theo Cụm</button>
+          <button class="btn btn-accent" onclick="switchView('flashcards')">🃏 Học Flashcard & Viết Lại Lợi Ích / Tác Hại</button>
+          <button class="btn btn-success" onclick="switchView('practice')">✍️ Vào Thực Hành Viết Đề Câu Lạc Bộ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📅 Checklist Lộ Trình 14 Ngày Chinh Phục Aptis B2 (28/11 – 12/12)</h2>
+        <p class="muted">Click vào từng ngày sau khi bạn hoàn thành bài học hôm đó cùng Gia sư:</p>
+        <div id="roadmapChecklist" class="checklist-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: KNOWLEDGE NOTEBOOK (STRUCTURED BY PART & CLUSTER) -->
+    <section id="view-knowledge" class="view-section">
+      <div id="partSelectorBar" class="part-selector-bar"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div id="partHeaderArea"></div>
+          <div id="clusterTabsArea" class="cluster-tabs"></div>
+          <div id="clusterDetailArea"></div>
+        </div>
+
+        <div class="card">
+          <h2>📊 Tổng Quan Các Cụm Đã Nắm Chắc</h2>
+          <p class="muted" style="margin-bottom:12px">Tích hết các mục "Cần phải học" trong từng cụm để mở khóa trạng thái Đã Thuộc Lòng:</p>
+          <div id="clusterProgressSummary" style="margin-bottom:20px"></div>
+
+          <h2>📝 Sổ Tay Ghi Chú Riêng Của Bạn</h2>
+          <p class="muted" style="margin-bottom:10px">Lưu thêm từ mới, mẹo riêng hoặc cấu trúc tâm đắc sau mỗi buổi học cùng Gia sư:</p>
+          <textarea id="customNotesInput" class="editor-textarea" style="min-height:220px" spellcheck="false"></textarea>
+          <div class="btn-row">
+            <button id="saveNotesBtn" class="btn btn-primary">💾 Lưu Sổ Tay Ghi Chú</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1.5: FLASHCARDS & REWRITE TEST -->
+    <section id="view-flashcards" class="view-section">
+      <div class="card" style="margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <strong>Bộ Thẻ Cần Học:</strong>
+            <select id="fcDeckSelect">
+              <option value="pros">🟢 12 Cụm Lợi Ích Đa Năng (Benefits)</option>
+              <option value="cons">🔴 10 Cụm Tác Hại Phổ Biến (Drawbacks)</option>
+              <option value="pros_cons" selected>🌟 Trọn Bộ 22 Cụm Lợi Ích & Tác Hại</option>
+              <option value="all_b2">💎 Tất Cả Cụm B2 Trong Sổ Tay (Part 2 + 3 + 4)</option>
+              <option value="unmastered">🔁 Chỉ Học Các Thẻ Chưa Thuộc (Cần Ôn Lại)</option>
+            </select>
+            <button id="fcShuffleBtn" class="btn btn-outline" style="padding:8px 12px">🔀 Trộn Ngẫu Nhiên</button>
+          </div>
+
+          <div class="fc-mode-switch">
+            <button id="fcModeStudyBtn" class="fc-mode-btn active">🃏 1. Lật Thẻ Học & Nghe</button>
+            <button id="fcModeTestBtn" class="fc-mode-btn">✍️ 2. Viết Lại Kiểm Tra</button>
+          </div>
+        </div>
+
+        <div id="fcStatsBar" class="muted" style="margin-top:12px;font-weight:700"></div>
+      </div>
+
+      <!-- SUB-MODE A: FLASHCARD FLIP -->
+      <div id="fcStudyArea">
+        <div class="flashcard-stage">
+          <div id="fcCardBox" class="flashcard-box" title="Nhấp chuột vào thẻ để lật mặt sau!">
+            <span id="fcTagTop" class="fc-tag-top">LỢI ÍCH</span>
+            <span id="fcCounterTop" class="fc-counter-top">1 / 22</span>
+            <div id="fcCardInner"></div>
+            <div class="muted" style="margin-top:18px;font-size:0.84rem">👆 Nhấp vào thẻ để lật xem Nghĩa Tiếng Việt / Tiếng Anh</div>
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <button id="fcPrevBtn" class="btn btn-outline">⬅️ Thẻ Trước</button>
+            <button id="fcSpeakNormalBtn" class="btn btn-outline">🔊 Nghe Chuẩn</button>
+            <button id="fcSpeakSlowBtn" class="btn btn-outline">🐢 Nghe Chậm</button>
+            <button id="fcMarkReviewBtn" class="btn btn-outline" style="border-color:var(--warning);color:var(--warning)">🔁 Chưa Thuộc</button>
+            <button id="fcMarkMasteredBtn" class="btn btn-success">✅ Đã Thuộc Lòng</button>
+            <button id="fcNextBtn" class="btn btn-primary">Thẻ Tiếp ➡️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-MODE B: REWRITE TEST -->
+      <div id="fcTestArea" style="display:none">
+        <div class="card quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <span id="quizCategoryBadge" class="badge">KIỂM TRA VIẾT LẠI</span>
+            <span id="quizScoreText" style="font-weight:800;color:var(--primary)">Điểm đúng: 0 / 0</span>
+          </div>
+
+          <p class="muted">Hãy tự gõ lại cụm tiếng Anh tương ứng với nghĩa dưới đây (không nhìn tài liệu):</p>
+          <div id="quizViPrompt" class="fc-vi-main" style="margin:10px 0 6px"></div>
+          <div id="quizMaskedHint" class="drill-prompt" style="display:none;font-family:'Consolas',monospace;font-size:1.05rem"></div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+            <button id="quizHintBtn" class="btn btn-outline" style="padding:6px 12px;font-size:0.86rem">💡 Gợi Ý Chữ Cái Đầu & Mẹo Đọc</button>
+            <button id="quizListenBtn" class="btn btn-outline" style="padding:6px 12px;font-size:0.86rem">🔊 Nghe Âm Thanh Để Chép Chính Tả</button>
+          </div>
+
+          <input type="text" id="quizInput" spellcheck="false" autocomplete="off" style="width:100%;font-size:1.15rem;padding:14px" placeholder="Gõ cụm tiếng Anh vào đây rồi nhấn Enter..." />
+
+          <div class="btn-row">
+            <button id="quizCheckBtn" class="btn btn-primary">✅ Kiểm Tra Ngay (Enter)</button>
+            <button id="quizShowAnsBtn" class="btn btn-outline">👀 Xem Đáp Án</button>
+            <button id="quizNextBtn" class="btn btn-accent">➡️ Cụm Tiếp Theo</button>
+          </div>
+
+          <div id="quizFeedback" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MEMORY & SPELLING DRILL -->
+    <section id="view-drills" class="view-section">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🎯 Trạm Gõ Khắc Sâu Cụm Từ B2 (Không Nhìn Mẫu)</h2>
+          <p class="muted" style="margin-bottom:12px">Chọn câu thần chú B2 và tự gõ hoàn chỉnh dựa trên gợi ý chữ cái đầu để tay nhớ chính xác 100% mặt chữ!</p>
+
+          <div class="select-row">
+            <select id="drillSelect" style="width:100%"></select>
+          </div>
+
+          <div id="drillHint" class="muted" style="font-weight:600"></div>
+          <div id="drillMasked" class="drill-prompt"></div>
+
+          <textarea id="drillInput" class="editor-textarea small" style="min-height:95px" spellcheck="false" autocomplete="off" placeholder="Gõ đầy đủ cả câu tiếng Anh vào đây (nhớ viết hoa đầu câu và có dấu chấm cuối câu)..."></textarea>
+
+          <div class="btn-row">
+            <button id="checkDrillBtn" class="btn btn-primary">✅ Kiểm Tra Chính Tả Từng Chữ</button>
+            <button id="peekDrillBtn" class="btn btn-outline">👀 Xem Đáp Án Mẫu</button>
+            <button id="nextDrillBtn" class="btn btn-accent">➡️ Câu Tiếp Theo</button>
+          </div>
+
+          <div id="drillFeedback" style="margin-top:16px"></div>
+        </div>
+
+        <div class="card">
+          <h2>🚨 "Sổ Đen" Các Lỗi Cá Nhân Bạn Cần Tránh</h2>
+          <p class="muted" style="margin-bottom:12px">Được tổng hợp trực tiếp từ các bài thực hành của bạn để hệ thống tự động quét và nhắc nhở:</p>
+          <div id="errorBankList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STEP-BY-STEP PRACTICE -->
+    <section id="view-practice" class="view-section">
+      <div class="select-row">
+        <select id="pracClubSelect"></select>
+        <select id="pracPartSelect">
+          <option value="part2">Part 2: Viết đoạn ngắn (20–30 từ)</option>
+          <option value="part3_1">Part 3: Phòng Chat - Câu 1/3 (30–40 từ)</option>
+          <option value="part3_2">Part 3: Phòng Chat - Câu 2/3 (30–40 từ)</option>
+          <option value="part3_3">Part 3: Phòng Chat - Câu 3/3 (30–40 từ)</option>
+          <option value="part4_1">Part 4: Email 1 Thân mật gửi Bạn (~50 từ)</option>
+          <option value="part4_2">Part 4: Email 2 Trang trọng gửi Quản lý (120–150 từ)</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>📌 Đề Bài Thực Hành</h2>
+          <div id="pracPromptArea" style="margin:12px 0"></div>
+
+          <div class="btn-row">
+            <button id="toggleHintBtn" class="btn btn-outline">💡 Bật/Tắt Gợi Ý Khung Lego B2</button>
+            <button id="toggleSampleBtn" class="btn btn-outline">📖 Xem Bài Mẫu B2</button>
+          </div>
+
+          <div id="pracLegoHint" class="lego-block accent" style="display:none;margin-top:14px"></div>
+          <div id="pracSampleBox" class="lego-block success" style="display:none;margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>⌨️ Khu Vực Làm Bài (Đã Tắt Tự Sửa Lỗi Như Thi Thật)</h2>
+          <textarea id="pracEditor" class="editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Tự tay gõ bài trả lời của bạn tại đây..."></textarea>
+          <div id="pracWordBar" class="word-bar">
+            <span>Số từ hiện tại: 0 từ</span>
+            <span>Mục tiêu B2: 20 – 35 từ</span>
+          </div>
+
+          <div class="btn-row">
+            <button id="checkPracBtn" class="btn btn-primary">🔍 Chấm & Soi Lỗi B2 Tức Thì</button>
+            <button id="copyForTutorBtn" class="btn btn-accent">📋 Copy Đề + Bài Làm Gửi Gia Sư Chấm Sâu</button>
+          </div>
+
+          <div id="pracFeedback" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: FULL 50-MIN MOCK EXAM -->
+    <section id="view-exam" class="view-section">
+      <div class="exam-timer-bar">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <strong>Chọn Đề Thi Thử:</strong>
+          <select id="examClubSelect"></select>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span id="examTimerDigits" class="timer-digits">50:00</span>
+          <button id="startExamBtn" class="btn btn-primary">▶️ Bắt Đầu 50 Phút</button>
+          <button id="resetExamBtn" class="btn btn-outline">🔄 Đặt Lại Giờ</button>
+          <button id="submitExamBtn" class="btn btn-success">🏁 Nộp & Chấm Thử</button>
+          <button id="copyFullExamBtn" class="btn btn-accent">📋 Copy Gửi Gia Sư</button>
+        </div>
+      </div>
+
+      <div id="examWorkspace"></div>
+      <div id="examResultArea" style="margin-top:20px"></div>
+    </section>
+
+    <!-- VIEW 5: HISTORY -->
+    <section id="view-history" class="view-section">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <h2>🗂️ Nhật Ký Các Bài Bạn Đã Luyện Viết</h2>
+          <button id="clearHistoryBtn" class="btn btn-outline">🗑️ Xóa Lịch Sử</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
