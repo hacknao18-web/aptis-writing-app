@@ -423,45 +423,52 @@ window.APTIS_DATA = {
         },
         {
           id: "p3_c3",
-          name: "Cụm 3.3: Chat Hỏi Quan Điểm Đồng Ý Hay Không (Agree / Disagree)",
-          whenToUse: "Dùng khi đề đưa ra 1 nhận định rồi hỏi: Do you agree? Why or why not? / What are your thoughts on this?",
-          practiceTarget: { part: "part3_3", clubIdx: 2 },
+          name: "Cụm 3.3: Chat Hỏi Đồng Ý Hay Không (2 Bậc: Đơn Giản ➡️ Nâng Cao)",
+          whenToUse: "Dùng khi đề đưa ra 1 ý kiến rồi hỏi: Do you agree? Why or why not?",
+          practiceTarget: { part: "part3_3", clubIdx: 1 },
           mustLearn: [
-            "Đồng ý hoàn toàn: I completely agree with your point of view because...",
-            "Đồng ý một phần (Lấy điểm B2 cực dễ): I partly agree with your point of view because [mặt tốt]. However, [mặt cần lưu ý].",
-            "Cụm đóng chốt: play a vital role in... (đóng vai trò thiết yếu trong...)."
+            "🟢 BẬC 1 (Đơn giản, dễ thuộc ngay): I partly agree with you because... However, I think [...] is very important because...",
+            "🔵 BẬC 2 (Khi đã quen tay thì nâng nhẹ 2 chữ lên B2): Đổi 'with you' -> 'with your idea'; đổi 'very important' -> 'essential' (cần thiết).",
+            "Chỉ dùng lại đúng các từ quen thuộc bạn đã thuộc: save time, stay healthy, save money, harmful to our health!"
           ],
           vocabBank: [
             {
-              en: "I partly agree with your point of view",
-              ipa: "/aɪ ˈpɑːt.li əˈɡriː wɪð jɔːr pɔɪnt ɒv vjuː/",
-              tip: "ai PÁT-lì ờ-GRI quít do POI-nt ọv viu",
-              vi: "Tôi đồng ý một phần với quan điểm của bạn"
+              en: "I partly agree with you",
+              ipa: "/aɪ ˈpɑːt.li əˈɡriː wɪð juː/",
+              tip: "ai PÁT-lì ờ-GRI quít diu (Siêu ngắn, siêu dễ nhớ!)",
+              vi: "[Bậc 1] Tôi đồng ý một phần với bạn"
             },
             {
-              en: "However",
-              ipa: "/haʊˈev.ər/",
-              tip: "hao-ÉV-vờ (nhấn mạnh âm ÉV)",
-              vi: "Tuy nhiên,"
+              en: "However, I think",
+              ipa: "/haʊˈev.ər aɪ θɪŋk/",
+              tip: "hao-ÉV-vờ, ai thinh-k (Nhớ dấu phẩy sau However)",
+              vi: "[Bậc 1] Tuy nhiên, tôi nghĩ rằng..."
             },
             {
-              en: "plays a vital role in",
-              ipa: "/pleɪz ə ˈvaɪ.təl rəʊl ɪn/",
-              tip: "plây-z ờ VAI-tồ râu in (vital đọc là VAI-tồ = thiết yếu/sống còn)",
-              vi: "đóng vai trò thiết yếu trong (+ V-ing / Danh từ)"
+              en: "is very important",
+              ipa: "/ɪz ˈver.i ɪmˈpɔː.tənt/",
+              tip: "iz VÉ-rì im-PO-tần-t (Từ quen thuộc, không bao giờ sai chính tả)",
+              vi: "[Bậc 1] rất quan trọng"
+            },
+            {
+              en: "is essential for us",
+              ipa: "/ɪz ɪˈsen.ʃəl fɔːr ʌs/",
+              tip: "iz ì-SEN-shồ pho ợs (Từ nâng cấp B2 thay cho very important khi bạn đã quen)",
+              vi: "[Bậc 2 - Nâng B2] rất cần thiết cho chúng ta"
             }
           ],
           formulaSteps: [
-            { step: "Câu 1 (Thừa nhận mặt đúng)", pattern: "I partly agree with your point of view because [lý do 1 ngắn gọn]." },
-            { step: "Câu 2 (Lật ngược chiều sâu bằng However)", pattern: "However, [danh từ/V-ing] still plays a vital role in [chủ đề]." }
+            { step: "🟢 KHUÔN BẬC 1 (Đơn giản – Cực dễ gõ)", pattern: "I partly agree with you because [mặt tốt đơn giản]. However, I think [việc kia] is very important because it helps us [lợi ích quen thuộc]." },
+            { step: "🔵 KHUÔN BẬC 2 (Nâng nhẹ 2 từ lên B2 cứng)", pattern: "I partly agree with your idea because [mặt tốt]. However, I believe [việc kia] is essential because it allows us to [lợi ích]." }
           ],
           example: {
-            prompt: "Social Club - Emma: It is much easier to make new friends these days because of computers and mobile phones. Do you agree?",
-            answer: "I partly agree with your point of view because social media helps us connect with people quickly. However, face-to-face communication still plays a vital role in building deep and lasting friendships.",
-            words: 31
+            prompt: "Food Club: Fast food is convenient, so we don't need to cook anymore. Do you agree?",
+            answer: "I partly agree with you because fast food helps us save time when we are busy. However, I think cooking at home is very important because it helps us stay healthy and save money.",
+            words: 34
           },
           traps: [
-            "Luôn có dấu phẩy ngay sau chữ 'However,'."
+            "Luôn đặt dấu phẩy ngay sau chữ 'However,' (However, I think...).",
+            "Khi dùng động từ làm chủ ngữ sau 'I think' nhớ thêm đuôi -ing: I think cooking at home is... / I think reading books is..."
           ]
         }
       ]
@@ -474,95 +481,106 @@ window.APTIS_DATA = {
       clusters: [
         {
           id: "p4_c1",
-          name: "Cụm 4.1: Email 1 – Thư Thân Mật Gửi Bạn Bè (40–50 từ | 7 phút)",
+          name: "Cụm 4.1: Email 1 – Thư Gửi Bạn Thân (2 Bậc: Đơn Giản ➡️ Nâng Cao | ~50 từ)",
           whenToUse: "Câu 4.1: Write an email to your friend (~50 words).",
           practiceTarget: { part: "part4_1", clubIdx: 0 },
           mustLearn: [
-            "Dùng dạng viết tắt tự nhiên: How's, I'm, don't.",
-            "Đủ 4 bước gọn trong 50 từ: Chào hỏi -> Báo tin CLB -> Cảm xúc + 1 gợi ý -> Hỏi ý bạn & Ký tên."
+            "🟢 BẬC 1 (Đơn giản, từ quen thuộc): Hi Minh, How are you? Have you heard the news from our [Club]? Honestly, I'm very [happy / worried] about this! I think we should [...]. What do you think? Write soon! Best, Tin",
+            "🔵 BẬC 2 (Nâng nhẹ 2 chỗ lên B2 khi đã thuộc Bậc 1): Đổi 'How are you?' -> 'How's it going?'; đổi 'What do you think?' -> 'What do you reckon?'"
           ],
           vocabBank: [
             {
               en: "How's it going?",
               ipa: "/haʊz ɪt ˈɡəʊ.ɪŋ/",
-              tip: "hao-z ịt GÂU-ình (lên giọng nhẹ cuối câu)",
-              vi: "Dạo này cậu thế nào?"
+              tip: "hao-z ịt GÂU-ình (hoặc Bậc 1 dùng: How are you?)",
+              vi: "[Bậc 2] Dạo này cậu thế nào?"
             },
             {
-              en: "Honestly, I'm really excited about this!",
-              ipa: "/ˈɒn.ɪst.li aɪm ˈrɪə.li ɪkˈsaɪ.tɪd əˈbaʊt ðɪs/",
-              tip: "Ó-nịt-s-lì am RÍA-lì ịch-SAI-tịđ ờ-bao địs (chữ H đầu Honestly bị CÂM!)",
-              vi: "Thật lòng tớ cực kỳ hào hứng về vụ này!"
+              en: "Honestly, I'm very happy about this!",
+              ipa: "/ˈɒn.ɪst.li aɪm ˈver.i ˈhæp.i əˈbaʊt ðɪs/",
+              tip: "Ó-nịt-s-lì am VÉ-rì HÁP-pì ờ-bao địs (Nếu tin xấu đổi happy thành sad / worried)",
+              vi: "[Bậc 1] Thật lòng tớ rất vui về tin này!"
+            },
+            {
+              en: "What do you think? Write soon!",
+              ipa: "/wɒt duː juː θɪŋk raɪt suːn/",
+              tip: "quót đu diu thinh-k? rai-t sun! (Cực dễ nhớ, không sợ sai chính tả)",
+              vi: "[Bậc 1] Cậu nghĩ sao? Nhắn lại sớm nhé!"
             },
             {
               en: "What do you reckon?",
               ipa: "/wɒt duː juː ˈrek.ən/",
-              tip: "quót đu diu RÉK-khần",
-              vi: "Cậu nghĩ sao?"
+              tip: "quót đu diu RÉK-khần (Nâng cấp B2 thay cho What do you think?)",
+              vi: "[Bậc 2 - Nâng B2] Cậu thấy sao?"
             }
           ],
           formulaSteps: [
-            { step: "Khung chuẩn 48 từ", pattern: "Hi Minh,\nHow's it going? Have you heard the news from our [Club] about [...]? Honestly, I'm really [excited / worried] about this! Maybe we should suggest [V-ing...]. What do you reckon? Let me know soon!\nBest,\nTin" }
+            { step: "🟢 BẬC 1 (Đơn giản – Thuộc ngay trong 2 phút)", pattern: "Hi Minh,\nHow are you? Have you heard the news from our [Club] about [...]? Honestly, I'm very [happy / worried] about this! I think we should [V nguyên mẫu...]. What do you think? Write soon!\nBest,\nTin" },
+            { step: "🔵 BẬC 2 (Nâng nhẹ 2 cụm lên B2)", pattern: "Hi Minh,\nHow's it going? Have you heard the news from our [Club] about [...]? Honestly, I'm really [excited / worried] about this! Maybe we should [...]. What do you reckon? Let me know soon!\nBest,\nTin" }
           ],
           example: {
             prompt: "Music Club: CLB tổ chức nhạc tối thứ Sáu bị hàng xóm phàn nàn tiếng ồn.",
-            answer: "Hi Minh,\nHow's it going? Have you heard that neighbors complained about the noise from our Music Club's Friday concerts? Honestly, I'm quite worried they might cancel our shows! Maybe we should move the concert to Saturday afternoon instead. What do you reckon? Let me know soon!\nBest,\nTin",
-            words: 49
+            answer: "Hi Minh,\nHow are you? Have you heard that neighbors complained about the noise from our Music Club? Honestly, I'm very worried about this! I think we should move the concert to Saturday afternoon. What do you think? Write soon!\nBest,\nTin",
+            words: 43
           },
           traps: [
-            "Chữ 'Honestly' khi nói nhớ CÂM chữ H đầu (đọc là Ó-nịt-s-lì, không đọc Hơ-nét-li!)."
+            "Nhớ viết tắt chữ I'm (thay vì I am) để ăn điểm thân mật (Informal) với bạn bè!"
           ]
         },
         {
           id: "p4_c2",
-          name: "Cụm 4.2: Email 2 – Thư Trang Trọng Gửi Quản Lý CLB (120–150 từ | 18 phút)",
+          name: "Cụm 4.2: Email 2 – Thư Gửi Quản Lý CLB (2 Bậc: Đơn Giản ➡️ Nâng Cao | 120–150 từ)",
           whenToUse: "Câu 4.2 gửi President / Manager / Organizer của CLB.",
           practiceTarget: { part: "part4_2", clubIdx: 0 },
           mustLearn: [
             "CẤM VIẾT TẮT (viết rõ I am, do not, cannot).",
-            "Mở 'Dear Sir or Madam,' -> Kết 'Yours faithfully,'.",
-            "Thuộc 3 cụm B2 đắt giá: regarding the recent announcement, put forward two constructive suggestions, taken into consideration."
+            "🟢 BẬC 1 (Khung từ dễ nhớ mà vẫn đủ chuẩn B2 nhờ bố cục 4 đoạn & câu ghép): Dùng 'about the new plan', 'give two ideas', 'I hope you will consider my ideas'.",
+            "🔵 BẬC 2 (Khi đã thuộc Bậc 1 thì nâng nhẹ 3 từ): 'about' -> 'regarding'; 'two ideas' -> 'two suggestions'; 'consider my ideas' -> 'take my suggestions into consideration'."
           ],
           vocabBank: [
             {
-              en: "regarding the recent announcement",
-              ipa: "/rɪˈɡɑː.dɪŋ ðə ˈriː.sənt əˈnaʊns.mənt/",
-              tip: "rì-GA-đình đờ RÍ-sần-t ờ-NAO-s-mần-t",
-              vi: "liên quan đến thông báo gần đây"
+              en: "I am writing this email to share my feelings and give two ideas",
+              ipa: "/aɪ æm ˈraɪ.tɪŋ ðɪs ˈiː.meɪl tuː ʃeər maɪ ˈfiː.lɪŋz ænd ɡɪv tuː aɪˈdɪəz/",
+              tip: "ai em RAI-tình địs I-mêu tu she mai PHÍU-lình-z èn gíp tu ai-ĐIA-z",
+              vi: "[Bậc 1 - Siêu dễ] Tôi viết email này để chia sẻ cảm nghĩ và đưa ra 2 ý tưởng"
             },
             {
-              en: "feel enthusiastic about",
-              ipa: "/fiːl ɪnˌθjuː.ziˈæs.tɪk əˈbaʊt/",
-              tip: "phiu in-thiu-zi-ÁT-stịch ờ-BAO-t (nhấn mạnh ÁT)",
-              vi: "cảm thấy nhiệt tình / hào hứng về..."
+              en: "Firstly, it would be a great idea if the club could",
+              ipa: "/ˈfɜːst.li ɪt wʊd biː ə ɡreɪt aɪˈdɪə ɪf ðə klʌb kʊd/",
+              tip: "PHỚT-s-lì, ịt gút bi ờ GRÂY-t ai-ĐIA ịp đờ khlấp khút (Dùng lại y nguyên câu bạn đã thuộc ở Part 3!)",
+              vi: "[Bậc 1 & B2] Đầu tiên, sẽ là một ý tưởng tuyệt vời nếu CLB có thể..."
             },
             {
-              en: "put forward two constructive suggestions",
-              ipa: "/pʊt ˈfɔː.wəd tuː kənˈstrʌk.tɪv səˈdʒes.tʃənz/",
-              tip: "pút PHO-quợt tu khần-STRẮK-tịv sờ-CHÉT-chần-z",
-              vi: "đưa ra hai đề xuất mang tính xây dựng"
+              en: "Secondly, the club should",
+              ipa: "/ˈsek.ənd.li ðə klʌb ʃʊd/",
+              tip: "SÉK-khần-lì, đờ khlấp shút",
+              vi: "[Bậc 1] Thứ hai, câu lạc bộ nên (+ V nguyên mẫu)"
             },
             {
-              en: "be taken into consideration",
-              ipa: "/biː ˈteɪ.kən ˈɪn.tuː kənˌsɪd.əˈreɪ.ʃən/",
-              tip: "bi TÂY-khần ÍN-tu khần-si-đơ-RÂY-shần (nhấn mạnh RÂY)",
-              vi: "được xem xét / cân nhắc"
+              en: "I hope you will consider my ideas.",
+              ipa: "/aɪ həʊp juː wɪl kənˈsɪd.ər maɪ aɪˈdɪəz/",
+              tip: "ai hâup diu quiu khần-SÍ-đờ mai ai-ĐIA-z (Ngắn gọn, dễ gõ 100%)",
+              vi: "[Bậc 1] Tôi hy vọng ngài sẽ xem xét các ý tưởng của tôi."
+            },
+            {
+              en: "put forward two suggestions",
+              ipa: "/pʊt ˈfɔː.wəd tuː səˈdʒes.tʃənz/",
+              tip: "pút PHO-quợt tu sờ-CHÉT-chần-z (Dùng ở Bậc 2 thay cho give two ideas)",
+              vi: "[Bậc 2 - Nâng B2] đưa ra hai đề xuất"
             }
           ],
           formulaSteps: [
-            { step: "Đoạn 1: Mở thư & Giới thiệu", pattern: "Dear Sir or Madam,\n\nI am writing this email to express my thoughts and offer several suggestions regarding the recent announcement from our [Tên Club]. My name is Le Trung Tin, and I have been an active member for six months." },
-            { step: "Đoạn 2: Tóm tắt đề & Cảm xúc", pattern: "According to the notice, [viết lại thông báo bằng 1 câu]. Honestly, many members, including myself, feel quite [enthusiastic / concerned] about this because [1 lý do ngắn]." },
-            { step: "Đoạn 3: Hai đề xuất B2", pattern: "Therefore, I would like to put forward two constructive suggestions. Firstly, it would be beneficial if the club could [Đề xuất 1], which would [lợi ích 1]. Secondly, I strongly recommend [V-ing Đề xuất 2] so that [lợi ích 2]." },
-            { step: "Đoạn 4: Kết thư chuẩn mực", pattern: "I hope my suggestions will be taken into consideration. I look forward to hearing from you soon.\n\nYours faithfully,\nLe Trung Tin" }
+            { step: "🟢 KHUNG BẬC 1 (Toàn từ dễ thuộc – Tận dụng lại câu của Part 3!)", pattern: "Dear Sir or Madam,\n\nI am writing this email to share my feelings and give two ideas about the recent news from our [Tên Club]. My name is Le Trung Tin, and I have been a member of the club for six months.\n\nAccording to the notice, [viết lại thông báo ngắn gọn]. Honestly, I feel very [happy / worried] about this because [1 lý do đơn giản].\n\nTherefore, I would like to give two ideas. Firstly, it would be a great idea if the club could [Ý tưởng 1], which will help [lợi ích 1]. Secondly, the club should [Ý tưởng 2] because it helps members [lợi ích 2].\n\nI hope you will consider my ideas. I look forward to hearing from you soon.\n\nYours faithfully,\nLe Trung Tin" },
+            { step: "🔵 NÂNG CẤP NHẸ LÊN BẬC 2 (Khi bạn đã thuộc lòng Bậc 1)", pattern: "Chỉ cần thay 3 chữ:\n1. 'give two ideas about' ➡️ 'offer two suggestions regarding'\n2. 'feel very happy' ➡️ 'feel delighted'\n3. 'you will consider my ideas' ➡️ 'my suggestions will be taken into consideration'" }
           ],
           example: {
-            prompt: "Music Club: Hàng xóm phàn nàn đêm nhạc tối thứ Sáu ồn ào. Viết cho Quản lý CLB (120–150 từ).",
-            answer: "Dear Sir or Madam,\n\nI am writing this email to express my concern and offer several solutions regarding the recent noise complaints at our Music Club. My name is Le Trung Tin, and I have been an active member for six months.\n\nAccording to the notice, surrounding residents are disturbed by our Friday evening concerts. Honestly, many members, including myself, feel quite concerned about this because neighbors need quietness to rest after work.\n\nTherefore, I would like to put forward two constructive suggestions. Firstly, it would be beneficial if the club could reschedule the concerts to Saturday afternoons, which would not affect people's sleep. Secondly, I strongly recommend installing soundproof curtains in the hall so that loud music is minimized.\n\nI hope my suggestions will be taken into consideration. I look forward to hearing from you soon.\n\nYours faithfully,\nLe Trung Tin",
-            words: 145
+            prompt: "Music Club (Viết theo Bậc 1 - Đơn giản mà vẫn đủ 135 từ chuẩn B2!):",
+            answer: "Dear Sir or Madam,\n\nI am writing this email to share my feelings and give two ideas about the recent news from our Music Club. My name is Le Trung Tin, and I have been a member of the club for six months.\n\nAccording to the notice, neighbors complained about the loud noise from our Friday evening concerts. Honestly, I feel very worried about this because people need a quiet place to rest after a busy day at work.\n\nTherefore, I would like to give two ideas. Firstly, it would be a great idea if the club could move the concerts to Saturday afternoon, which will help everyone enjoy music comfortably. Secondly, the club should close all windows during the show because it helps reduce the noise outside.\n\nI hope you will consider my ideas. I look forward to hearing from you soon.\n\nYours faithfully,\nLe Trung Tin",
+            words: 147
           },
           traps: [
-            "Nhớ nhấn Enter tách rõ 4 đoạn văn thoáng mắt.",
-            "Sau 'recommend' dùng V-ing (recommend installing / recommend organizing)."
+            "Nhớ nhấn Enter tách thành 4 đoạn rõ ràng.",
+            "Không viết tắt (viết I am, do not)."
           ]
         }
       ]
@@ -679,7 +697,12 @@ window.APTIS_DATA = {
     { wrong: /\brelicious\b/gi, right: "relieve", reason: "Bị ghép nhầm chữ relieve và delicious! Giải tỏa căng thẳng là 'relieve stress'." },
     { wrong: /\bmaks\b/gi, right: "makes", reason: "Thiếu chữ 'e'! Động từ make thêm s là 'makes'." },
     { wrong: /\brelaxs\b/gi, right: "relaxed", reason: "Sau 'feel' phải là tính từ đuôi -ed: 'feel relaxed' (không có từ relaxs)." },
-    { wrong: /\bpersonaly\b/gi, right: "personally", reason: "Thiếu 1 chữ 'l'! Nhớ: person + al + ly = personally (2 chữ l)." },
+    { wrong: /\bpersonaly\b|\bpersonnally\b/gi, right: "personally", reason: "Chính tả! Nhớ: person (1 chữ n) + al + ly = personally (1 chữ n, 2 chữ l)." },
+    { wrong: /\boffen\b/gi, right: "often", reason: "Chính tả! Nhớ mẹo ghép chữ: of + ten (số 10) = often (o-f-t-e-n)." },
+    { wrong: /\bimportain\b|\bimpotant\b/gi, right: "important", reason: "Chính tả! Nhớ mẹo ghép chữ: im + port + ant (con kiến a-n-t) = important." },
+    { wrong: /\bfrends\b|\bfrriends\b|\bfreinds\b/gi, right: "friends", reason: "Chính tả! Nhớ mẹo: fri (Friday) + end + s = friends (f-r-i-e-n-d-s)." },
+    { wrong: /\bouside\b/gi, right: "outside", reason: "Thiếu chữ 't'! Nhớ ghép: out + side = outside." },
+    { wrong: /\bparly\b/gi, right: "partly", reason: "Thiếu chữ 't'! Nhớ ghép: part (một phần) + ly = partly." },
     { wrong: /\bI\s+(usually\s+|often\s+|always\s+|sometimes\s+)?(cooks|travels|plays|reads|likes|wants|goes|prefers)\b/gi, right: "I + V nguyên mẫu (bỏ s)", reason: "Chủ ngữ là 'I' thì động từ ở hiện tại KHÔNG thêm s/es!" },
     { wrong: /,\s*because\b/gi, right: "because (bỏ dấu phẩy trước because)", reason: "Trong câu tiếng Anh chuẩn, trước 'because' nối nguyên nhân không đánh dấu phẩy." },
     { wrong: /\btruly\s+memorable\s+experience\b/gi, right: "truly a memorable experience", reason: "Thiếu mạo từ 'a' trước cụm danh từ đếm được số ít: 'truly a memorable experience'." },
